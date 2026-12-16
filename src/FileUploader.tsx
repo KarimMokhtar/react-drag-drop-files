@@ -57,6 +57,8 @@ const drawDescription = (
   label: string | undefined,
   uploadedLabel: string | undefined
 ) => {
+  const firstWord = label?.split(' ')[0] ?? '';
+
   return typeError ? (
     <span>File type/size error, Hovered on types!</span>
   ) : (
@@ -67,8 +69,8 @@ const drawDescription = (
         <>
           {label ? (
             <>
-              <span>{label.split(' ')[0]}</span>{' '}
-              {label.substr(label.indexOf(' ') + 1)}
+              <span>{firstWord}</span>
+              {label.slice(firstWord.length)}
             </>
           ) : (
             <>
